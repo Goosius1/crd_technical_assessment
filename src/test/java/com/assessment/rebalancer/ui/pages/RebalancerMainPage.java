@@ -17,6 +17,41 @@ public class RebalancerMainPage {
         this.log = log;
     }
 
+    // ================================================================== locators
+
+    private Locator securityRows() {
+        return byTestId("security-row");
+    }
+
+    private Locator resultRows() {
+        return byTestId("result-row");
+    }
+
+    private Locator errorMessage() {
+        return byTestId("error-message");
+    }
+
+    private Locator resultRow(String ticker) {
+        return page.locator("[data-testid='result-row'][data-ticker='" + ticker + "']");
+    }
+
+    private Locator securityRow(String ticker) {
+        Locator rows = securityRows();
+        for (int i = 0; i < rows.count(); i++) {
+            Locator row = rows.nth(i);
+            if (ticker.equals(row.getByTestId("ticker-input").inputValue())) {
+                return row;
+            }
+        }
+        throw new IllegalArgumentException("No security row with ticker '" + ticker + "'");
+    }
+
+    private Locator byTestId(String testId) {
+        return page.getByTestId(testId);
+    }
+
+    // ================================================================== navigation
+
     public void open() {
         log.add("Open the main page");
         page.navigate("/");
@@ -192,38 +227,5 @@ public class RebalancerMainPage {
     public void assertNoError() {
         log.add("Check no error is shown");
         assertThat(errorMessage()).isHidden();
-    }
-
-    // ================================================================== locators
-
-    private Locator securityRows() {
-        return byTestId("security-row");
-    }
-
-    private Locator resultRows() {
-        return byTestId("result-row");
-    }
-
-    private Locator errorMessage() {
-        return byTestId("error-message");
-    }
-
-    private Locator resultRow(String ticker) {
-        return page.locator("[data-testid='result-row'][data-ticker='" + ticker + "']");
-    }
-
-    private Locator securityRow(String ticker) {
-        Locator rows = securityRows();
-        for (int i = 0; i < rows.count(); i++) {
-            Locator row = rows.nth(i);
-            if (ticker.equals(row.getByTestId("ticker-input").inputValue())) {
-                return row;
-            }
-        }
-        throw new IllegalArgumentException("No security row with ticker '" + ticker + "'");
-    }
-
-    private Locator byTestId(String testId) {
-        return page.getByTestId(testId);
     }
 }

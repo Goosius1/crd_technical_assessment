@@ -34,12 +34,13 @@ mvnw.cmd test
 ```
 sh ./mvnw test
 ```
-* **Additional Options**
+* **Additional Options** (on macOS / Linux, use `sh ./mvnw` in place of `mvnw.cmd`)
 ```
-mvnw test -Dgroups=ui -DslowMo=500           # UI tests open a visible browser; slowMo pauses 500 ms per action
-mvnw test -Dheadless=true                    # hide the browser
-mvnw test -Dgroups=unit                      # run one layer of tests: unit, api or ui
+mvnw.cmd test -Dgroups=ui -DslowMo=500       # UI tests open a visible browser; slowMo pauses 500 ms per action
+mvnw.cmd test -Dheadless=true                # hide the browser
+mvnw.cmd test -Dgroups=unit                  # run one layer of tests: unit, api or ui
 ```
+* **Running on a machine with no screen** (e.g. a Linux server or over SSH): the UI tests open a visible browser by default, so add `-Dheadless=true`, or they will fail to start. They run headless automatically when the `CI` environment variable is set.
 * **Where To View Test Failure Artefacts**
 ```
 /target/test-artefacts

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Rebalancer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="page-header">
+    <h1>Account Rebalancer</h1>
+    <p class="subtitle">Calculates the whole number of shares to buy or sell so each security moves to its target allocation.</p>
+</header>
+
+<main>
+    <form id="account-form" data-testid="account-form" novalidate>
+        <section class="card">
+            <div class="card-heading">
+                <h2>Account</h2>
+                <button type="button" id="load-example" data-testid="load-example" class="secondary">Load Example Account</button>
+            </div>
+            <div class="fields">
+                <label>Account name
+                    <input id="account-name" data-testid="account-name" type="text" autocomplete="off">
+                </label>
+                <label>Total assets ($)
+                    <input id="total-assets" data-testid="total-assets" type="text" inputmode="decimal" autocomplete="off">
+                </label>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-heading">
+                <h2>Securities</h2>
+                <button type="button" id="add-security" data-testid="add-security" class="secondary">Add security</button>
+            </div>
+            <table class="securities" data-testid="securities-table">
+                <thead>
+                <tr>
+                    <th scope="col">Ticker</th>
+                    <th scope="col" class="num">Target %</th>
+                    <th scope="col" class="num">Current %</th>
+                    <th scope="col" class="num">Unit price ($)</th>
+                    <th scope="col"><span class="visually-hidden">Remove</span></th>
+                </tr>
+                </thead>
+                <tbody id="securities-body"></tbody>
+                <tfoot>
+                <tr>
+                    <th scope="row">Total</th>
+                    <td class="num" data-testid="target-sum">0</td>
+                    <td class="num" data-testid="current-sum">0</td>
+                    <td colspan="2"></td>
+                </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <div class="submit-row">
+            <button type="submit" id="rebalance" data-testid="rebalance-button" class="primary">Rebalance</button>
+        </div>
+    </form>
+
+    <div id="error" class="error" data-testid="error-message" role="alert" hidden></div>
+
+    <section id="results" class="card" data-testid="results" hidden aria-live="polite">
+        <h2>Trades</h2>
+        <table class="results" data-testid="results-table">
+            <thead>
+            <tr>
+                <th scope="col">Ticker</th>
+                <th scope="col" class="num">Target variance</th>
+                <th scope="col">Action</th>
+                <th scope="col" class="num">Shares</th>
+                <th scope="col" class="num">Trade value ($)</th>
+                <th scope="col" class="num">% after trade</th>
+                <th scope="col" class="num">Variance after trade</th>
+            </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+        </table>
+        <dl class="totals">
+            <div><dt>Shares to buy</dt><dd data-testid="total-shares-to-buy"></dd></div>
+            <div><dt>Shares to sell</dt><dd data-testid="total-shares-to-sell"></dd></div>
+            <div><dt>Net cash (sells − buys)</dt><dd data-testid="net-cash"></dd></div>
+        </dl>
+    </section>
+</main>
+
+<template id="security-row-template">
+    <tr data-testid="security-row">
+        <td><input data-testid="ticker-input" aria-label="Ticker" type="text" autocomplete="off"></td>
+        <td class="num"><input data-testid="target-input" aria-label="Target %" type="text" inputmode="decimal"></td>
+        <td class="num"><input data-testid="current-input" aria-label="Current %" type="text" inputmode="decimal"></td>
+        <td class="num"><input data-testid="price-input" aria-label="Unit price" type="text" inputmode="decimal"></td>
+        <td><button type="button" data-testid="remove-security" class="remove" aria-label="Remove security">✕</button></td>
+    </tr>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
